@@ -18,7 +18,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-依終端機顯示的本機網址開啟。雲端部署入口為 app.py，建議 Python 3.13。授權至 2027/01/06 23:59:59（台灣時間），詳見 LICENSE.txt。GitHub 儲存庫保持私人，網站可獨立設定公開。雲端資料由訪客共用，重啟可能重置。
+依終端機顯示的本機網址開啟。雲端部署入口為 app.py，建議 Python 3.13。
 
 ## 檔案與功能
 - app.py：主介面與流程
