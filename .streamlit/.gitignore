@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyo
+.DS_Store
+__MACOSX/
+.env
+.streamlit/secrets.toml
+*.db-wal
+*.db-shm
+install_v*.py
+update_files.zip
