@@ -1,25 +1,36 @@
-# 依澗 BeauTween V1.9.10 教師授權展示版
+# 依澗 BeauTween｜教師展示與原始碼評分版
 
-授權至 2027/01/06 23:59:59（台灣時間）。請使用 Python 3.13（非 3.12 或 3.14）。解壓縮完整資料夾，在終端機進入含 app.py 的目錄。
+管理學士班三年級｜B11333029 吳禹萱
 
-## Mac
+本版本由正式開發版整理，提供課程評分及本機操作。與雲端展示網站共用程式版本，包含可閱讀的 Python 原始碼、展示資料與測試。
+
+## 執行方式
+建議使用 Python 3.13，於本資料夾開啟終端機：
+
 ```sh
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py
+python -m venv .venv
 ```
-## Windows PowerShell
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+
+macOS：`source .venv/bin/activate`；Windows PowerShell：`.venv\Scripts\Activate.ps1`。
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
-開啟 http://localhost:8501，停止按 Ctrl+C。Python 可由 https://www.python.org/downloads/ 安裝。套件安裝及天氣更新需網路。預設僅本機可連線。
 
-## 操作
-今日穿搭：選天氣、溫度、活動及標籤後探索搭配。我的衣櫃：新增、編輯、上傳、刪除或封存、衣櫃分析。穿搭紀錄：新增搭配、記錄日期、點選日曆。購物助手：上傳照片或手動輸入後分析搭配價值。無 API 金鑰可使用粗略顏色提示，其他欄位手填；若自行設定 OPENAI_API_KEY，照片會傳至外部服務並可能收費。支援 JPG、PNG、WEBP、HEIC/HEIF（需 pillow-heif）。
+依終端機顯示的本機網址開啟。雲端部署入口為 app.py，建議 Python 3.13。授權至 2027/01/06 23:59:59（台灣時間），詳見 LICENSE.txt。GitHub 儲存庫保持私人，網站可獨立設定公開。雲端資料由訪客共用，重啟可能重置。
 
-資料庫為獨立展示副本，35 件、53 套、33 筆；修改僅影響此副本。圖片為示範型錄。主要程式以 Python 3.13 位元組碼交付，並非不可反編譯。期限依本機時鐘判斷，每次 Streamlit 重跑時檢查。授權詳見 LICENSE.txt。
+## 檔案與功能
+- app.py：主介面與流程
+- database.py、deletion.py：資料管理與封存
+- recommendation.py：規則式推薦
+- pages_extra.py、wardrobe_analysis.py：日曆、購物與衣櫃分析
+- image_upload.py、photo_analysis.py：圖片處理及商品照片分析
+- outfit.db、images/：展示資料及圖片
+- tests/：自動化測試，執行 `python -m unittest discover -s tests -v`
 
-## 雲端部署
-Streamlit Community Cloud：選擇 Python 3.13，入口 app.py，網站設為 Private，僅邀請老師。雲端資料可能於重啟後重置。
+展示資料包含 35 件單品、53 套穿搭及 33 筆紀錄。圖片為展示用途。天氣查詢需要網路；核心推薦不需 AI 金鑰，未設定 OPENAI_API_KEY 時商品圖片分析使用有限的本機辨識，其他欄位可手動確認。若自行設定金鑰，外部圖片分析可能產生費用並傳送圖片至外部服務。
+
+線上展示：https://beautween-teacher.streamlit.app
+
+本機資料與線上展示資料獨立。教師展示與原始碼評分版僅供課程評閱，請勿未經同意公開散布。
